@@ -1,9 +1,7 @@
-"""CodeSwitch Lab: Research-oriented ASR experimentation platform for Hindi, English, and Hinglish."""
+"""ASR model wrappers for CodeSwitch Lab."""
 
-import os
+from .schemas import ASRResult
+from .wav2vec2_asr import transcribe_wav2vec2
+from .whisper_asr import transcribe_whisper
 
-# Prevent hf-xet CAS reconstruction timeouts on Windows networks without XetHub access
-os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-
-__version__ = "0.1.0"
+__all__ = ["ASRResult", "transcribe_whisper", "transcribe_wav2vec2"]
