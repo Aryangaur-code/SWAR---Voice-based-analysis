@@ -1,0 +1,67 @@
+# CodeSwitch Lab Configuration Example
+# Copy to config.yaml to customise locally without modifying defaults.
+
+project_name: "CodeSwitch Lab"
+random_seed: 42
+device: "auto"  # "auto" (CUDA if available, else CPU), "cpu", or "cuda"
+
+audio:
+  target_sample_rate: 16000
+  mono: true
+  normalization: "peak"  # "none", "peak", or "rms"
+  target_rms_db: -20.0
+  silence_top_db: 30.0
+  clipping_threshold: 0.99
+  max_duration_seconds: 120.0
+
+models:
+  whisper:
+    model_id: "openai/whisper-small"
+    language: "auto"  # "auto", "hi", "en"
+    task: "transcribe"
+    beam_size: 1
+    chunk_length_s: 30
+  wav2vec2:
+    # IMPORTANT: Must be a transcription-capable fine-tuned CTC checkpoint,
+    # NOT raw facebook/wav2vec2-large-xlsr-53 without a trained CTC head.
+    default_language: "en"
+    checkpoints:
+      en: "facebook/wav2vec2-base-960h"
+      hi: "theainerd/Wav2Vec2-large-xlsr-hindi"
+      # Alternative Hindi checkpoints: "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200"
+
+normalization:
+  unicode_form: "NFC"
+  lowercase: true
+  strip_punctuation: true
+  collapse_whitespace: true
+  keep_devanagari: true
+
+robustness:
+  snr_levels_db: [20.0, 10.0, 5.0]
+  speed_factors: [0.9, 1.1]
+  seed: 42
+
+datasets:
+  fleurs_hindi: "google/fleurs"
+  fleurs_english: "google/fleurs"
+  kathbath_hindi: "ai4bharat/Kathbath"
+  indicvoices: "ai4bharat/IndicVoices"
+  hinglish: "agarwalayushi/hinglish"
+  local_cremad_dir: "AudioWAV"
+  default_subset_size: 10
+
+experiments:
+  output_dir: "experiments_output"
+  history_csv: "experiments_output/experiment_history.csv"
+  history_json: "experiments_output/experiment_history.json"
+
+finetuning:
+  model_id: "facebook/wav2vec2-base-960h"
+  objective: "ctc"
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  num_epochs: 3
+  batch_size: 4
+  early_stopping_patience: 2
+  checkpoint_dir: "checkpoints/finetuned"
