@@ -1,6 +1,6 @@
-# CodeSwitch Lab
+# SWAR
 
-**CodeSwitch Lab** is a modular, research-oriented Speech Machine Learning & Automatic Speech Recognition (ASR) experimentation platform for **Hindi, English, and Hinglish (code-switched)** audio.
+**SWAR** is a modular, research-oriented Speech Machine Learning & Automatic Speech Recognition (ASR) experimentation platform for **Hindi, English, and Hinglish (code-switched)** audio.
 
 It provides end-to-end audio preprocessing and diagnostics, side-by-side inference comparing **Whisper** (`openai/whisper-small`) against **fine-tuned wav2vec 2.0 CTC** checkpoints, Hindi/Hinglish text normalization, **WER / CER / Latency / Real-Time Factor (RTF)** evaluation, reproducible **SNR noise & speed-perturbation** experiments, dataset split-leakage validation, an optional **CTC fine-tuning** module, and an **8-tab Gradio dashboard**.
 
